@@ -29,7 +29,8 @@ HTTP 1.1 200 OK
 {
     "message": "Rules successfully retrieved",
     "data": [
-          <rules>
+          <Rule>,
+          ...
     ]
 }
 ```
@@ -89,6 +90,93 @@ GET /notification/notificationRule/{boxId}/{notificationRuleId}
     + `notificationRuleId` (String) - id of the notitication rule
 
 ## 1.3 POST notification rule
+
+This will create a new notification rule in the database. The notification service will listen to changes to the database and create a new channel accordingly. 
+
+**Request**:
+```  
+POST /notification/notificationRule
+{
+    "sensors": [<ID>, ...],
+    "box": <ID>,
+    "name": <String>,
+    "activationThreshold": <Number>,
+    "activationOperator": <"equal"|"under"|"over"|"unusual">,
+    "activationTrigger": <"any"|"all">,
+    "active": <boolean>,
+    "user": <String>,
+    "notificationChannel": [<notificationChannel>, ...]
+}
+```  
+
+**Response**:   
+*On success*:  
+```
+HTTP 1.1 200 OK
+{
+    "message": "Rule successfully created",
+    "data": {
+        ...
+    }
+}
+```
+**Example Request**:
+```  
+POST /notification/notificationRule
+{
+    "sensors": ["620270e37c88653830cc868d"],
+    "box": "61f907f1bee3fb26e8ad4634",
+    "name": "myRule",
+    "activationThreshold": "2",
+    "activationOperator": "over",
+    "activationTrigger": "any",
+    "active": true,
+    "user": "Paula",
+    "notificationChannel": [{
+        "channel": "email", 
+        "email": "fake@mail.com"
+    }]
+}
+```
+
+**Example Response**:
+```  
+HTTP 1.1 200 OK
+{
+    "message": "Rule successfully created",
+    "data": {
+        "__v": 0,
+        "box": "61f907f1bee3fb26e8ad4634",
+        "name": "myRule",
+        "activationThreshold": 2,
+        "activationOperator": "over",
+        "user": {
+            "name": "Max",
+            "email": "fake@mail.com",
+            "role": "user",
+            "language": "en_US",
+            "boxes": [
+                "61f907f1bee3fb26e8ad4634"
+            ],
+            "emailIsConfirmed": false
+        },
+        "_id": "6203c65546594e23a4395b4b",
+        "connected": [],
+        "active": true,
+        "notificationChannel": [
+            {
+                "channel": "email",
+                "email": "fake@mail.com",
+                "_id": "6203c65546594e23a4395b4c"
+            }
+        ],
+        "activationTrigger": "any",
+        "sensors": [
+            "620270e37c88653830cc868d"
+        ]
+    }
+}
+```
 
 ## 1.4 PUT notification rule
 

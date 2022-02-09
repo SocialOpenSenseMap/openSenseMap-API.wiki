@@ -3,11 +3,11 @@
 This is the API documentation for ...  
 The following endpoints will be covered
   
-[1. Getting all notification rules of a user](https://github.com/SocialOpenSenseMap/openSenseMap-API/wiki/Notifcation-Rules#11-get-notification-rules)  
-[2. Getting a single notification rule](https://github.com/SocialOpenSenseMap/openSenseMap-API/wiki/Notifcation-Rules#12-get-notification-rule)  
-[3. Posting a new notification rule](https://github.com/SocialOpenSenseMap/openSenseMap-API/wiki/Notifcation-Rules#13-post-notification-rule)  
-[4. Editing a notification rule](https://github.com/SocialOpenSenseMap/openSenseMap-API/wiki/Notifcation-Rules#14-put-notification-rule)  
-[5. Deleting a notification rule](https://github.com/SocialOpenSenseMap/openSenseMap-API/wiki/Notifcation-Rules#15-del-notification-rule)  
+[1. Getting all notification rules of a user](https://github.com/SocialOpenSenseMap/openSenseMap-API/wiki/API#11-get-notification-rules)  
+[2. Getting a single notification rule](https://github.com/SocialOpenSenseMap/openSenseMap-API/wiki/API#12-get-notification-rule)  
+[3. Posting a new notification rule](https://github.com/SocialOpenSenseMap/openSenseMap-API/wiki/API#13-post-notification-rule)  
+[4. Editing a notification rule](https://github.com/SocialOpenSenseMap/openSenseMap-API/wiki/API#14-put-notification-rule)  
+[5. Deleting a notification rule](https://github.com/SocialOpenSenseMap/openSenseMap-API/wiki/API#15-del-notification-rule)  
 
 ---
 
